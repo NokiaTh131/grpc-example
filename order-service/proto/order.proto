@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package order;
+
+option go_package = "orderpb/";
+
+service OrderService {
+  rpc CreateOrder(CreateOrderRequest) returns (CreateOrderResponse) {}
+  rpc GetOrder(GetOrderRequest) returns (GetOrderResponse) {}
+  rpc DeleteOrder(DeleteOrderRequest) returns (DeleteOrderResponse) {}
+}
+
+message CreateOrderRequest {
+  uint32 user_id = 1;
+  string item_name = 2;
+  double total_price = 3;
+  uint32 quantity = 4;
+}
+
+message CreateOrderResponse {
+  uint32 id = 1;
+}
+
+message GetOrderRequest {
+  uint32 id = 1;
+}
+
+message GetOrderResponse {
+  uint32 id = 1;
+  uint32 user_id = 2;
+  string user_name = 3;
+  string item_name = 4;
+  double total_price = 5;
+  uint32 quantity = 6;
+}
+
+message DeleteOrderRequest {
+  uint32 id = 1;
+}
+
+message DeleteOrderResponse {
+  uint32 id = 1;
+}

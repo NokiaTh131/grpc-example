@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package user;
+
+option go_package = "userpb/";
+
+service UserService {
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse) {}
+  rpc GetUserByID(GetUserByIDRequest) returns (GetUserByIDResponse) {}
+  rpc DeleteUserByID(DeleteUserByIDRequest) returns (DeleteUserByIDResponse) {}
+}
+
+message CreateUserRequest {
+  string name = 1;
+  string email = 2;
+}
+
+message CreateUserResponse {
+  uint32 id = 1;
+}
+
+message GetUserByIDRequest {
+  uint32 id = 1;
+}
+
+message GetUserByIDResponse {
+  uint32 id = 1;
+  string name = 2;
+  string email = 3;
+}
+
+message DeleteUserByIDRequest {
+  uint32 id = 1;
+}
+
+message DeleteUserByIDResponse {
+  uint32 id = 1; 
+}
