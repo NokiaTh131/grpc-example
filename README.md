@@ -1,6 +1,6 @@
-# GRPC practice
+# GRPC Example
 
-showcase of grpc in golang for full techstack practice
+Showcase of grpc in golang for full techstack example
 
 techstack
 
@@ -15,7 +15,7 @@ techstack
 
 ### user-service
 
-simple user service with its own database
+Simple user service with its own database
 
 ```txt
   id PRIMARY KEY,
@@ -25,7 +25,7 @@ simple user service with its own database
 
 ### order-service
 
-simple order service with its own database
+Simple order service with its own database
 
 ```txt
   id PRIMARY KEY,
@@ -35,11 +35,18 @@ simple order service with its own database
   quantity INT NOT NULL,
 ```
 
+### APIs-gateway
+
+Client of internal services. Provide Auth, Rate Limit, Request Aggregation and Protocol Translation
+
 ## Run 
 
-go to each service directory and run
+Go to each service directory and run
 
 ```sh
 $ go run cmd/main.go
 ```
+
+## Diagram
+<img width="3533" height="3170" alt="gRPC-example" src="https://github.com/user-attachments/assets/0d24a9a4-677b-4461-99a6-8508cc5b00f8" />
 
