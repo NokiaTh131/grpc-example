@@ -17,17 +17,17 @@ func NewOrderRepository(db *gorm.DB) *OrderRepository {
 }
 
 func (r *OrderRepository) Create(ctx context.Context, order *model.Order) error {
-	return r.db.Create(order).Error
+	return r.db.WithContext(ctx).Create(order).Error
 }
 
 func (r *OrderRepository) GetByID(ctx context.Context, id uint32) (*model.Order, error) {
 	var order model.Order
-	if err := r.db.First(&order, id).Error; err != nil {
+	if err := r.db.WithContext(ctx).First(&order, id).Error; err != nil {
 		return nil, err
 	}
 	return &order, nil
 }
 
 func (r *OrderRepository) DeleteByID(ctx context.Context, id uint32) error {
-	return r.db.Delete(&model.Order{}, id).Error
+	return r.db.WithContext(ctx).Delete(&model.Order{}, id).Error
 }

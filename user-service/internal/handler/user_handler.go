@@ -2,9 +2,9 @@ package handler
 
 import (
 	"context"
-
 	"user-service/internal/model"
 	"user-service/internal/repository"
+
 	pb "user-service/userpb"
 )
 
@@ -18,7 +18,7 @@ func NewUserHandler(repo *repository.UserRepository) *UserHandler {
 }
 
 func (h *UserHandler) GetUserByID(ctx context.Context, req *pb.GetUserByIDRequest) (*pb.GetUserByIDResponse, error) {
-	user, err := h.repo.GetByID(req.Id)
+	user, err := h.repo.GetByID(ctx, req.Id)
 	if err != nil {
 		return nil, err
 	}
@@ -34,7 +34,7 @@ func (h *UserHandler) CreateUser(ctx context.Context, req *pb.CreateUserRequest)
 		Name:  req.Name,
 		Email: req.Email,
 	}
-	err := h.repo.Create(user)
+	err := h.repo.Create(ctx, user)
 	if err != nil {
 		return nil, err
 	}
@@ -44,7 +44,7 @@ func (h *UserHandler) CreateUser(ctx context.Context, req *pb.CreateUserRequest)
 }
 
 func (h *UserHandler) DeleteUserByID(ctx context.Context, req *pb.DeleteUserByIDRequest) (*pb.DeleteUserByIDResponse, error) {
-	err := h.repo.DeleteByID(req.Id)
+	err := h.repo.DeleteByID(ctx, req.Id)
 	if err != nil {
 		return nil, err
 	}
