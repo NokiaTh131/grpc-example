@@ -37,7 +37,11 @@ Simple order service with its own database
 
 ### APIs-gateway
 
-Client of internal services. Provide Auth, Rate Limit, Request Aggregation and Protocol Translation
+Client of internal services. Provide Auth, Rate Limit, Request Aggregation and Protocol Translation (not implemented). Consider to use ready to use proxy like Envoy, Kong, Nginx.
+
+### (optional) gRPC-gateway
+
+gRPC-Gateway is a plugin of protoc. It reads a gRPC service definition and generates a reverse-proxy server which translates a RESTful JSON. allow each service to provide APIs in both gRPC and RESTful style at the same time.
 
 ## Run 
 
@@ -48,5 +52,5 @@ $ go run cmd/main.go
 ```
 
 ## Diagram
-<img width="3533" height="3170" alt="gRPC-example" src="https://github.com/user-attachments/assets/0d24a9a4-677b-4461-99a6-8508cc5b00f8" />
+<img width="2206" height="2148" alt="gRPC-example" src="https://github.com/user-attachments/assets/89ae6fe9-93e6-49f9-8f9b-37d770b213f4" />
 
